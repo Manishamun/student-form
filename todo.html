@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            To Do list
+        </title>
+        <style>
+      body {
+        font-family: Arial;
+        background-color: ffffff;
+        text-align: center;
+      }   
+      .container {
+        background-color: lightpink;
+        width: 300px;
+        margin: 100px auto;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px gray;
+
+      } 
+      input {
+        width: 70%;
+        padding: 8px;
+      } 
+      button {
+        padding: 8px;
+        background-color: lightskyblue;
+        color: aliceblue;
+        border: none;
+      } 
+      li{
+        margin: 10px;
+        text-align: left;
+
+      }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h2>
+                My To Do List
+            </h2>
+    <input type="text" id="task" placeholder="Enter task">
+     <button onclick="addtask()">Add</button>
+            <ul id="list"></ul> 
+
+        </div>
+     <script>
+      function addtask() {
+      let task=document.getElementById("task").value;
+         if(task=="") {
+         alert("please enter a task");
+            return;
+
+                }
+    let li=document.createElement("li");
+ li.innerHTML=task + "<button onclick='this.parentElement.remove()'>delete</button>";
+ document.getElementById("list").appendChild(li);
+    document.getElementById("task").value="";
+     } 
+</script>
+ </body>
+</html>

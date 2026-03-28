@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> student management system</title>
+    <style>
+    body{
+        font-family: Arial;
+        text-align: center;
+        background: #f4f4f4;
+    }
+    h2{ margin-top: 20px;
+    }
+    .form-box {
+        margin: 20px;
+     }
+     input {
+        padding: 8px;
+        margin: 5px;
+      }
+      button{
+        padding: 8px 15px;
+        background: green;
+        color: azure;
+        border: none;
+        cursor: pointer;
+      }
+      table{
+        margin: auto;
+        border-collapse: collapse;
+        width: 60px;
+    background: white;  
+    }
+    th,td{
+        padding: 10px;
+    }
+    th{
+        background:#333 ;
+        color: white;
+    }
+    </style>
+        <body>
+            <h2> Student Management System</h2>
+            <div class="form-box">
+                <input type="text" id="name" placeholder="Enter Name">
+                <input type="email" id="email" placeholder="Enter Email">
+                <input type="text" id="course" placeholder="Enter course">
+                <button onclick="addstudent()">Add student</button>
+            </div>
+            <table border="1" id="studentTable">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>course</th>
+                    <th>action</th>
+
+                </tr>
+            </table>
+            <script src="script.js"> 
+                function addStudent(){
+                    let name=document.getElementById("name").Value
+                    let email=document.getElementById("email").Value
+                    let course=document.getElementById("course").Value
+                    if(name=="" || email==|| course==""){
+                        alert("please fill all fields")
+                    return
+                    }
+                    let table=document.getElementById("studentTable")
+                    let row=table.insertrow()
+                    let col1=row.insertcell(0)
+                    let col2=row.insertcell(1)
+                    let col3=row.insertcell(2)
+                    let col4=row.insertcell(3)
+                    col1.innerHTML=name
+                    col2.innerHTML=email
+                    col3.innerHTML=course
+                    col4.innerHTML="<button onclick='deleteStudent(this)'>Delete</button>"
+                    document.getElementById("name").Value
+                    document.getElementById("email").Value
+                    document.getElementById("course").Value
+                }
+                function deleteStudent(btn) {
+                    let row=btn.parentNode.parentNode
+                    row.remove()
+                    
+                }
+            </script>
+        </body>
+    </head>
+
+</html>
